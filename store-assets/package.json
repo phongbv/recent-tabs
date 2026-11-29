@@ -1,0 +1,11 @@
+{
+  "name": "recent-tabs-switcher-store-assets",
+  "private": true,
+  "description": "Generates the Chrome Web Store screenshots and promo tiles",
+  "scripts": {
+    "generate": "node generate.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

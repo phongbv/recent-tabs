@@ -1,0 +1,15 @@
+[package]
+name = "recent-tabs-host"
+version = "1.0.0"
+edition = "2024"
+description = "Recent Tabs Switcher - Ctrl+Tab native messaging helper (Windows)"
+publish = false
+
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

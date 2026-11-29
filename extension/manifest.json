@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Recent Tabs Switcher",
+  "short_name": "Recent Tabs",
+  "version": "2026.11.29",
+  "description": "Switch tabs in most-recently-used order with Ctrl+Tab, with thumbnail previews.",
+  "minimum_chrome_version": "127",
+  "permissions": [
+    "tabs",
+    "storage",
+    "favicon",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Recent Tabs Switcher",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "24": "icons/icon24.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "commands": {
+    "open-switcher": {
+      "suggested_key": {
+        "default": "Alt+Q"
+      },
+      "description": "Open the tab switcher (keep holding the modifier and press again to cycle)"
+    },
+    "switch-to-previous": {
+      "suggested_key": {
+        "default": "Alt+W"
+      },
+      "description": "Jump straight to the previously used tab"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAubHBCgrvzn/P/ygOB1Xz8QM5VRtd0DBSLxajbBShjUJxyBhJlT6NmlEk6oiAPupQHPUvmGxyQKT4kpxu4kOgEfSZW7PPp416pwPOBnzTGkjM7l+OnefStA1oo/lvnfetVYcyAAa3p6Wbyo17fGFNhHykDPJsfuc2aDNlY5kFOr1MOkvr6Oo4zLUfm+Ex1qhACfIDtxNNrbzGz1hAULjhjRF3CK8Q9qtJr7RuqEEpzHVAuqkSKrjhMEdE7Gt8MhwFj9XlIJQHNWau/emLy3jmlM/j4/9RphswCYocn+zQllixTgQJfn+JispcNYn8V3G5aSMdGz8wc59VVxGZDIKRKwIDAQAB"
+}

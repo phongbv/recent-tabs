@@ -1,0 +1,5 @@
+* text=auto
+# Batch files must keep CRLF line endings to run correctly
+*.cmd text eol=crlf
+*.png binary
+*.exe binary

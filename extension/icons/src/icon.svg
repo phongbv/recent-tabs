@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- back window -->
+  <rect x="34" y="10" width="86" height="66" rx="11" fill="#A5B4FC"/>
+  <rect x="44" y="18" width="26" height="10" rx="4" fill="#C7D2FE"/>
+  <!-- front window with tab strip -->
+  <rect x="6" y="34" width="98" height="76" rx="11" fill="#4F46E5"/>
+  <rect x="15" y="42" width="34" height="13" rx="5" fill="#A5B4FC"/>
+  <rect x="53" y="42" width="26" height="13" rx="5" fill="#6366F1"/>
+  <rect x="17" y="67" width="40" height="8" rx="4" fill="#fff" opacity=".9"/>
+  <rect x="17" y="83" width="26" height="8" rx="4" fill="#fff" opacity=".6"/>
+  <!-- switch badge -->
+  <circle cx="95" cy="95" r="29" fill="#F97316" stroke="#fff" stroke-width="5"/>
+  <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 92a15 15 0 0 1 27-8"/>
+    <path d="M110 98a15 15 0 0 1-27 8"/>
+  </g>
+  <path d="M100 78l11 2-3 11z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M90 112l-11-2 3-11z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+</svg>

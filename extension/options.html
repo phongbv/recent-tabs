@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Recent Tabs Switcher – Options</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 13px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; margin: 16px 20px; min-width: 420px; }
+    h2 { font-size: 14px; margin: 18px 0 6px; }
+    h2:first-child { margin-top: 0; }
+    label { display: block; margin: 4px 0; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    table { border-collapse: collapse; margin: 4px 0 8px; }
+    td { padding: 2px 14px 2px 0; }
+    kbd { padding: 0 5px; border: 1px solid #8886; border-radius: 3px; }
+    .muted { opacity: 0.7; }
+    #status { margin-left: 8px; opacity: 0; transition: opacity 0.2s; }
+    #status.show { opacity: 0.8; }
+  </style>
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <h2>Ctrl+Tab</h2>
+  <label><input type="checkbox" name="ctrlTab"> Use <kbd>Ctrl+Tab</kbd> / <kbd>Ctrl+Shift+Tab</kbd> to switch tabs in recently-used order</label>
+  <label class="row">Show thumbnails after holding Ctrl for
+    <select name="popupDelay">
+      <option value="0">0 ms</option>
+      <option value="150">150 ms</option>
+      <option value="300">300 ms</option>
+      <option value="500">500 ms</option>
+    </select>
+  </label>
+  <p id="native" class="muted">Checking native helper…</p>
+
+  <h2>Other keyboard shortcuts</h2>
+  <table id="shortcuts"></table>
+  <button id="editShortcuts">Change shortcuts…</button>
+  <p class="muted">Alt+Q also works without the native helper: keep holding Alt and press Q
+    again to cycle, then release Alt to switch.</p>
+
+  <h2>Tabs to show</h2>
+  <label><input type="radio" name="scope" value="all"> Tabs from all windows</label>
+  <label><input type="radio" name="scope" value="window"> Only tabs in the current window</label>
+
+  <h2>Behavior</h2>
+  <label><input type="checkbox" name="releaseToSwitch"> Switch when the shortcut's modifier key is released</label>
+
+  <h2>Thumbnails</h2>
+  <label><input type="checkbox" name="showThumbnails"> Show thumbnail previews</label>
+  <label class="row">Quality
+    <select name="thumbWidth">
+      <option value="320">Low (smaller, uses less memory)</option>
+      <option value="480">Medium</option>
+      <option value="640">High (sharper on high-DPI screens)</option>
+    </select>
+    <span id="status">Saved</span>
+  </label>
+  <p class="muted">Thumbnails are captured when you visit a tab and are kept only for the current browser session.</p>
+</body>
+</html>

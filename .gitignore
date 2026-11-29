@@ -1,0 +1,14 @@
+# Private keys (the extension's signing key lives outside the repo)
+*.pem
+
+# Rust build output
+/native-host/target/
+
+# Built helper: publish it as a release download instead of committing the binary
+/native-host/recent-tabs-host.exe
+
+# Written by install.cmd with machine-specific paths
+/native-host/com.recenttabs.switcher.json
+
+# Store image generator dependencies
+node_modules/
