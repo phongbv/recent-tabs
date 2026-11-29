@@ -11,10 +11,8 @@ export const DEFAULTS = Object.freeze({
 
 export const NATIVE_HOST = 'com.recenttabs.switcher';
 
-// Download page for the Windows Ctrl+Tab helper (the GitHub Pages site in docs/),
-// e.g. 'https://<github-user>.github.io/<repo>/'. Shown on the options page when the
-// helper isn't installed; leave empty to show plain text instead of a link.
-export const HELPER_PAGE = '';
+// Address of the GitHub Pages site in docs/ (download page for the Windows Ctrl+Tab helper).
+export const HELPER_PAGE = 'https://phongbv.github.io/recent-tabs/';
 
 /**
  * Direct download link for the helper, derived from the GitHub Pages address above
