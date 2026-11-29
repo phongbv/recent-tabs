@@ -280,6 +280,19 @@ function onNativeCancel() {
 let nativePort = null;
 let nativeState = { connected: false, error: null };
 
+// Orange "!" on the toolbar icon while Ctrl+Tab is enabled but the helper isn't running.
+async function updateBadge() {
+  const { ctrlTab } = await getSettings();
+  const missing = ctrlTab && !nativeState.connected && !nativeState.connecting;
+  chrome.action.setBadgeText({ text: missing ? '!' : '' });
+  if (missing) chrome.action.setBadgeBackgroundColor({ color: '#F97316' });
+  chrome.action.setTitle({
+    title: missing
+      ? "Recent Tabs Switcher: the Ctrl+Tab helper isn't installed. Open the extension's options to set it up."
+      : 'Recent Tabs Switcher',
+  });
+}
+
 function connectNative() {
   if (nativePort) return;
   let port;
@@ -287,15 +300,18 @@ function connectNative() {
     port = chrome.runtime.connectNative(NATIVE_HOST);
   } catch (e) {
     nativeState = { connected: false, error: e.message };
+    updateBadge();
     return;
   }
   nativePort = port;
   nativeState = { connected: false, error: null, connecting: true };
+  updateBadge();
   port.onMessage.addListener((msg) => {
     switch (msg?.t) {
       case 'hello':
         nativeState = { connected: true, error: null, version: msg.version, browser: msg.browser };
         port.postMessage({ t: 'config', enabled: true });
+        updateBadge();
         break;
       case 'tab': onNativeTab(!!msg.shift); break;
       case 'ctrlup': onNativeCtrlUp(); break;
@@ -308,6 +324,7 @@ function connectNative() {
     nativeState = { connected: false, error: chrome.runtime.lastError?.message || 'Helper exited' };
     if (nativePort === port) nativePort = null;
     session = null;
+    updateBadge();
     // Restart a helper that crashed; don't loop if it isn't installed.
     if (wasConnected) setTimeout(() => getSettings().then((s) => s.ctrlTab && connectNative()), 3000);
   });
@@ -318,6 +335,7 @@ function disconnectNative() {
   nativePort = null;
   session = null;
   nativeState = { connected: false, error: 'Disabled in options' };
+  updateBadge();
 }
 
 getSettings().then((s) => { if (s.ctrlTab) connectNative(); });
@@ -395,5 +413,11 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (changes.ctrlTab) changes.ctrlTab.newValue === false ? disconnectNative() : connectNative();
 });
 
-chrome.runtime.onInstalled.addListener(captureAllWindows);
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  captureAllWindows();
+  if (reason !== 'install') return;
+  // Give the connection attempt a moment, then ask for the helper only if it's missing.
+  for (let i = 0; i < 30 && !nativeState.connected && !nativeState.error; i++) await sleep(100);
+  if (!nativeState.connected) chrome.tabs.create({ url: chrome.runtime.getURL('setup.html') });
+});
 chrome.runtime.onStartup.addListener(captureAllWindows);

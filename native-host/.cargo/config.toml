@@ -1,0 +1,4 @@
+# With Microsoft's toolchain, link the C runtime into the exe so users don't need the
+# Visual C++ Redistributable. (The GNU toolchain already produces a self-contained exe.)
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

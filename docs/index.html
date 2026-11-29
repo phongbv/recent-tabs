@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recent Tabs Switcher: Ctrl+Tab in the order you used your tabs</title>
+  <meta name="description" content="A browser extension for Chrome, Edge and Brave that makes Ctrl+Tab switch tabs in most-recently-used order, with a preview of every tab.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="bar">
+      <a class="brand" href="./"><img src="assets/icon.svg" width="32" height="32" alt="">Recent Tabs Switcher</a>
+      <nav><a href="#install">Install</a><a href="#keys">Keys</a><a href="privacy.html">Privacy</a><a data-link="source" href="#">Source code</a></nav>
+    </header>
+
+    <div class="hero">
+      <h1>Ctrl+Tab through your tabs in the order you used them</h1>
+      <p>Tap Ctrl+Tab to jump back to the tab you just left. Hold Ctrl to see a preview of every tab, newest first.</p>
+      <div class="keys" aria-label="Ctrl plus Tab"><kbd class="cap">Ctrl</kbd><span class="plus">+</span><kbd class="cap hot">Tab</kbd></div>
+    </div>
+    <img class="shot" src="assets/hero.jpg" width="1400" height="760" alt="A browser window with the tab switcher open, showing previews of nine tabs with the previously used tab selected.">
+  </div>
+
+  <main class="wrap">
+    <section id="install">
+      <h2>Install</h2>
+      <ol class="steps">
+        <li>
+          <span class="n">1</span>
+          <div>
+            <h3>Add the extension</h3>
+            <div data-store hidden>
+              <p>Works in Chrome, Edge, Brave and other Chromium browsers.</p>
+              <a class="btn" data-link="store" href="#">Add to Chrome</a>
+            </div>
+            <div data-unpacked>
+              <p>Until the extension is in the Chrome Web Store, install it from the download:</p>
+              <ol>
+                <li>Download the extension and unzip it to a folder you'll keep.</li>
+                <li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>, <code>brave://extensions</code>) and turn on <b>Developer mode</b>.</li>
+                <li>Click <b>Load unpacked</b> and choose the unzipped folder.</li>
+              </ol>
+              <p><a class="btn secondary" data-link="zip" href="#">Download the extension (.zip)</a></p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <div>
+            <h3>Install the Ctrl+Tab helper for Windows</h3>
+            <p>Browsers keep Ctrl+Tab for themselves, so a small helper program hands it to the extension.
+              Open the download and click <b>Yes</b>. It installs for your Windows account only, with no administrator rights,
+              and you can remove it from <b>Settings &gt; Apps &gt; Installed apps</b>.</p>
+            <a class="btn" data-link="exe" href="#">Download for Windows</a><span class="meta" data-release></span>
+            <p class="note">Windows may say <b>"Windows protected your PC"</b> because the helper is new and not yet widely downloaded.
+              Click <b>More info</b>, then <b>Run anyway</b>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <div>
+            <h3>Try it</h3>
+            <p>The extension notices the helper by itself and tells you when Ctrl+Tab is ready. If it doesn't, restart your browser.
+              Without the helper, and on macOS or Linux, use <kbd class="k">Alt+Q</kbd> instead.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="keys">
+      <h2>Keys</h2>
+      <table class="keys-table">
+        <tr><th><kbd class="k">Ctrl+Tab</kbd></th><td>Go to the tab you used last. Tap again to flip back.</td></tr>
+        <tr><th><kbd class="k">Ctrl+Shift+Tab</kbd></th><td>Go further back through your history with each press.</td></tr>
+        <tr><th>Hold <kbd class="k">Ctrl</kbd>, press <kbd class="k">Tab</kbd></th><td>See every tab with a preview, then release Ctrl to switch. <kbd class="k">Esc</kbd> cancels.</td></tr>
+        <tr><th><kbd class="k">Alt+Q</kbd></th><td>Open the switcher without the helper. Keep holding Alt and press Q to move, or type to search.</td></tr>
+        <tr><th><kbd class="k">Alt+W</kbd></th><td>Jump straight to the previous tab without the helper.</td></tr>
+      </table>
+    </section>
+
+    <section id="questions">
+      <h2>Questions</h2>
+      <div class="faq">
+        <div><h3>What does the helper do?</h3>
+          <p>It watches for Ctrl+Tab and Ctrl+Shift+Tab only while your browser is the active window, and tells the extension when they're pressed and when Ctrl is released. It doesn't record, store or send anything else.</p></div>
+        <div><h3>Is my browsing data sent anywhere?</h3>
+          <p>No. Tab previews stay in your browser's memory and are cleared when it closes. Nothing is sent to any server. See the <a href="privacy.html">privacy policy</a>.</p></div>
+        <div><h3>How do I remove it?</h3>
+          <p>Remove the extension from your browser's extensions page. Remove the helper from <b>Settings &gt; Apps &gt; Installed apps &gt; Recent Tabs Switcher</b>.</p></div>
+        <div><h3>Does it work on macOS or Linux?</h3>
+          <p>The extension does, with Alt+Q and Alt+W. The Ctrl+Tab helper is Windows only for now.</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Recent Tabs Switcher</span>
+      <a href="privacy.html">Privacy policy</a>
+      <a data-link="source" href="#">Source code</a>
+      <a data-link="releases" href="#">All releases</a>
+    </footer>
+  </main>
+
+  <script>
+    // Chrome Web Store listing. Leave empty until it's published; step 1 then shows the
+    // "Load unpacked" instructions instead.
+    const STORE_URL = '';
+
+    // "owner/repo" on GitHub. Detected automatically on <owner>.github.io/<repo>/.
+    let REPO = '';
+    if (!REPO && location.hostname.endsWith('.github.io')) {
+      const owner = location.hostname.split('.')[0];
+      const repo = location.pathname.split('/').filter(Boolean)[0] || location.hostname;
+      REPO = `${owner}/${repo}`;
+    }
+
+    const gh = REPO ? `https://github.com/${REPO}` : '';
+    const links = {
+      source: gh,
+      releases: gh && `${gh}/releases`,
+      exe: gh && `${gh}/releases/latest/download/recent-tabs-host.exe`,
+      zip: gh && `${gh}/releases/latest/download/recent-tabs-switcher-extension.zip`,
+      store: STORE_URL,
+    };
+    for (const a of document.querySelectorAll('[data-link]')) {
+      const href = links[a.dataset.link];
+      if (href) a.href = href;
+    }
+    if (STORE_URL) {
+      document.querySelector('[data-store]').hidden = false;
+      document.querySelector('[data-unpacked]').hidden = true;
+    }
+
+    // Show the latest helper version and size next to the download button.
+    if (REPO) {
+      fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((rel) => {
+          const exe = rel?.assets?.find((a) => a.name === 'recent-tabs-host.exe');
+          if (exe) document.querySelector('[data-release]').textContent = `${rel.tag_name}, ${Math.round(exe.size / 1024)} KB`;
+        })
+        .catch(() => {});
+    }
+  </script>
+</body>
+</html>

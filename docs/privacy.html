@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy – Recent Tabs Switcher</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="bar">
+      <a class="brand" href="./"><img src="assets/icon.svg" width="32" height="32" alt="">Recent Tabs Switcher</a>
+    </header>
+    <main class="doc">
+      <h1>Privacy policy</h1>
+      <p>Last updated: 29 November 2026</p>
+
+      <p>Recent Tabs Switcher does not collect, sell or share any personal data. It has no servers,
+        no analytics and no advertising. Everything it does happens on your computer.</p>
+
+      <h2>What the extension uses, and why</h2>
+      <ul>
+        <li><b>Your open tabs</b> (titles, addresses, icons, and when you last used them) to show the
+          switcher and put tabs in the order you used them.</li>
+        <li><b>Tab previews</b>: a small screenshot of a tab is taken when you visit it, so the switcher can
+          show it. Previews are kept only in the browser's temporary session storage and are deleted when
+          the browser closes or the tab is closed. This is why the extension asks for access to all sites.</li>
+        <li><b>Your settings</b> are saved with the browser's extension storage. If you're signed in to your
+          browser with sync turned on, your browser syncs them to your other devices.</li>
+      </ul>
+      <p>None of this information leaves your browser, except settings synced by your browser itself.</p>
+
+      <h2>The Windows Ctrl+Tab helper</h2>
+      <p>The optional helper program watches for Ctrl+Tab, Ctrl+Shift+Tab, Ctrl release and Esc only while
+        your browser is the active window, and passes those key presses to the extension. It doesn't record
+        other keys, store anything, or connect to the internet. It runs only while your browser is open.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about this policy can be asked on the project's <a data-link="issues" href="#">issue tracker</a>.</p>
+    </main>
+    <footer><a href="./">Home</a></footer>
+  </div>
+  <script>
+    if (location.hostname.endsWith('.github.io')) {
+      const owner = location.hostname.split('.')[0];
+      const repo = location.pathname.split('/').filter(Boolean)[0] || location.hostname;
+      document.querySelector('[data-link=issues]').href = `https://github.com/${owner}/${repo}/issues`;
+    }
+  </script>
+</body>
+</html>

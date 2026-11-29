@@ -5,27 +5,31 @@ previews. A Manifest V3 extension for Chrome, Edge, Brave and other Chromium bro
 Rust helper for Windows that makes Ctrl+Tab available to the extension.
 
 ```
-extension/              the browser extension (load this folder unpacked)
+extension/              the browser extension
   icons/src/            icon sources (icon.svg for 32px+, icon-small.svg for 16/24px)
-native-host/            Ctrl+Tab helper for Windows, written in Rust
-  src/main.rs           helper source (no external crates)
-  build.cmd             builds recent-tabs-host.exe (needs Rust)
-  install.cmd           registers the helper for the current user
-  uninstall.cmd         removes the registration
-store-assets/           Chrome Web Store screenshots and promo tiles
-  generate.js           regenerates them (npm install, then npm run generate)
+native-host/            Ctrl+Tab helper for Windows, written in Rust (no external crates)
+  src/main.rs           native messaging host + keyboard hook
+  src/installer.rs      self-installer (double-click) and --uninstall
+  build.rs              embeds the icon, version info and app manifest into the exe
+docs/                   website (GitHub Pages): download page and privacy policy
+store-assets/           Chrome Web Store screenshots and promo tiles (npm install && npm run generate)
+tools/package.js        builds extension zips for the stores and for "Load unpacked"
+tools/smoke-test-helper.ps1  installs, exercises and uninstalls the built helper (used by the release workflow)
+.github/workflows/      release.yml (helper exe + extension zip on every v* tag), pages.yml (website)
 ```
 
-## Install
+## Install (users)
 
-1. Put `recent-tabs-host.exe` in `native-host\`: build it with `native-host\build.cmd`, or download
-   a prebuilt release.
-2. Run `native-host\install.cmd` (no admin needed). It registers the helper for the current user
-   in Chrome, Edge, Brave and Chromium. Nothing else is required: the exe only uses system DLLs.
-3. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, choose `extension`.
-   The extension ID is always `mhcmmegbbdnhjlljkppijapjbeemdpal` (fixed by the manifest `key`).
-   The helper only accepts connections from that ID.
-4. Open the extension's options: it should say "Native helper 1.0.0 is running".
+Follow the website: `https://<github-user>.github.io/<repo>/`.
+
+1. Add the extension (Chrome Web Store, or the release zip with **Load unpacked**).
+2. Download `recent-tabs-host.exe` and open it. It asks once, then installs for the current Windows
+   user (no admin rights) into `%LOCALAPPDATA%\RecentTabsSwitcher`, registers itself with Chrome,
+   Edge, Brave and Chromium, and adds itself to **Settings > Apps > Installed apps**.
+3. Nothing else to do: the extension notices the helper and its setup page says "Ctrl+Tab is ready".
+
+The extension ID is always `mhcmmegbbdnhjlljkppijapjbeemdpal` (fixed by the manifest `key`).
+The helper only accepts connections from that ID.
 
 ## Keys
 
@@ -42,19 +46,65 @@ The switcher shows tabs newest to oldest, starting with the current tab.
 
 ## How Ctrl+Tab works
 
-Chrome doesn't let extensions bind Ctrl+Tab, so a small native program does it. The browser starts
+Browsers don't let extensions bind Ctrl+Tab, so a small native program does it. The browser starts
 `recent-tabs-host.exe` through native messaging when the extension loads. It installs a low-level
 keyboard hook and, **only while that same browser is the foreground window**, swallows
 Ctrl+Tab / Ctrl+Shift+Tab and tells the extension. It also reports Ctrl release and Esc. It reads
 and sends nothing else, and exits when the browser closes. Unticking "Use Ctrl+Tab" in the options
 stops the helper, and the browser's normal Ctrl+Tab comes back.
 
-## Building the helper
+Started any other way, the exe installs itself (`--quiet` skips the dialogs) or, with
+`--uninstall`, removes itself.
 
-Install Rust from https://rustup.rs (the `x86_64-pc-windows-gnu` toolchain works without Visual
-Studio), then run `native-host\build.cmd`. The crate uses Rust edition 2024, the latest edition
-supported by stable Rust.
+## First run
+
+When the extension is installed and the helper isn't, it opens `setup.html` by itself. The page has
+the download button, polls the helper every two seconds, and switches to "Ctrl+Tab is ready" as soon
+as the exe has been run, with no browser restart. Until the helper is installed, the toolbar icon
+shows an orange `!` and the options page links back to the setup page. The download button is hidden
+until `HELPER_PAGE` is set (below).
+
+## Development
+
+- **Helper:** install Rust from https://rustup.rs (the `x86_64-pc-windows-gnu` toolchain works
+  without Visual Studio), then run `native-host\build.cmd`. Double-click the result to install it.
+  The crate uses Rust edition 2024, the latest edition supported by stable Rust.
+- **Extension:** `chrome://extensions` > Developer mode > **Load unpacked** > `extension`.
+
+## Releasing
+
+1. Raise `version` in `extension/manifest.json` (and in `native-host/Cargo.toml` if the helper
+   changed), commit, then tag and push: `git tag v1.0.1 && git push origin v1.0.1`.
+2. The **Release** workflow (`.github/workflows/release.yml`) builds `recent-tabs-host.exe`, runs
+   `tools/smoke-test-helper.ps1` against it (install, native messaging round trip, uninstall), builds
+   `recent-tabs-switcher-extension.zip`, and attaches both to a GitHub release. The website always links
+   to the latest release.
+
+To try a build without publishing, run the workflow by hand: **Actions > Release > Run workflow**. It
+builds and tests everything and keeps the files as a downloadable workflow artifact.
+
+## Website
+
+The site in `docs/` is deployed by `.github/workflows/pages.yml` on every push to `main` that changes
+`docs/`. One-time setup: repository **Settings > Pages > Build and deployment > Source: GitHub Actions**.
+The site finds the repository from its `<user>.github.io/<repo>` address, so it needs no configuration.
+Once the extension is in the Chrome Web Store, set `STORE_URL` in `docs/index.html`, and set `HELPER_PAGE`
+in `extension/shared.js` to the site address (`https://<user>.github.io/<repo>/`). The setup page then
+downloads the latest release exe directly.
+
+## Publishing to the Chrome Web Store / Edge Add-ons
+
+The stores take a zip, not a `.crx`. Build it with Node:
+
+- First upload: `node tools/package.js path\to\key.pem`. The zip includes the private key as
+  `key.pem`, so the store keeps the ID `mhcmmegbbdnhjlljkppijapjbeemdpal` that the native helper
+  accepts. Upload it once, then delete it.
+- Every later upload: `node tools/package.js` (no key).
+
+Use `https://<github-user>.github.io/<repo>/privacy.html` as the listing's privacy policy.
+Zips are written to `dist/` (ignored by git).
 
 ## Uninstall
 
-Remove the extension, then run `native-host\uninstall.cmd`.
+Remove the extension, then remove **Recent Tabs Switcher (Ctrl+Tab helper)** from
+**Settings > Apps > Installed apps** (or run `recent-tabs-host.exe --uninstall`).

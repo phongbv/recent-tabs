@@ -16,8 +16,16 @@
 //! ```
 //!
 //! The process exits when the browser closes the connection (stdin EOF).
+//!
+//! Started any other way (double-clicked, or with `--uninstall`), it installs or
+//! removes itself instead; see installer.rs.
 
 #![cfg(windows)]
+// No console window: the browser talks to us over redirected stdin/stdout, and a
+// double-click shows the installer's message boxes only.
+#![windows_subsystem = "windows"]
+
+mod installer;
 
 use std::collections::HashMap;
 use std::io::{self, Read, Write};
@@ -151,6 +159,18 @@ fn quit() {
 // ---- Entry point -----------------------------------------------------------
 
 fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    // The browser passes the calling extension's origin as the first argument.
+    let from_browser = args.iter().any(|a| a.starts_with("chrome-extension://"));
+    if !from_browser {
+        let quiet = args.iter().any(|a| a == "--quiet");
+        let code = if args.iter().any(|a| a == "--uninstall") { installer::uninstall(quiet) } else { installer::install(quiet) };
+        std::process::exit(code);
+    }
+    run_host();
+}
+
+fn run_host() {
     MAIN_THREAD.store(unsafe { GetCurrentThreadId() }, Ordering::SeqCst);
     let browser = find_browser_path();
     let _ = BROWSER_PATH.set(browser.as_ref().map(|p| p.to_lowercase()));

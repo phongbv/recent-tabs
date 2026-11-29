@@ -1,5 +1,6 @@
 // Generates the Chrome Web Store images into this folder:
 //   screenshot-1..4.png (1280x800), promo-small.png (440x280), promo-marquee.png (1400x560)
+// and the website's hero image, ../docs/assets/hero.jpg
 //
 // The switcher popup is rendered with the extension's real popup.css and markup;
 // the websites shown are fictional.
@@ -359,6 +360,13 @@ function findChrome() {
 
   await shoot('promo-small.png', promoSmallHtml(), 440, 280);
   await shoot('promo-marquee.png', promoMarqueeHtml(popupHtml({ order: MRU1, selected: 1, hint: HINT_CTRL })), 1400, 560);
+
+  // Website hero image (no caption), written to docs/assets/.
+  await page.setViewportSize({ width: 1400, height: 760 });
+  await page.setContent(`<body style="margin:0;background:${C.paper}">${browserHtml({ active: 'docs', popup: popupHtml({ order: MRU1, selected: 1, hint: HINT_CTRL }) })}</body>`);
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: path.join(ROOT, 'docs/assets/hero.jpg'), type: 'jpeg', quality: 86 });
+  console.log('wrote docs/assets/hero.jpg');
 
   await browser.close();
 })().catch((e) => { console.error(e); process.exit(1); });

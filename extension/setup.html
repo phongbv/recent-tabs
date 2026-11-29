@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up Ctrl+Tab – Recent Tabs Switcher</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="setup.css">
+  <script type="module" src="setup.js"></script>
+</head>
+<body>
+  <main>
+    <img class="logo" src="icons/icon128.png" width="72" height="72" alt="">
+
+    <section id="waiting">
+      <h1>One more step to use Ctrl+Tab</h1>
+      <p>Browsers keep <kbd>Ctrl+Tab</kbd> for themselves, so a small helper app for Windows passes it to
+        this extension. It installs for your Windows account only and needs no administrator rights.</p>
+
+      <ol>
+        <li>
+          <div>
+            <b>Download the helper</b>
+            <a id="download" class="btn" href="#" rel="noopener" hidden>Download for Windows</a>
+            <p id="nolink" class="soft" hidden>The download link isn't configured in this build.
+              Build <code>native-host</code> and run the exe yourself.</p>
+          </div>
+        </li>
+        <li><div><b>Open the file and click Yes</b>
+          <p class="soft">If Windows says <i>"Windows protected your PC"</i>, click <b>More info</b>, then <b>Run anyway</b>.
+            The helper is new and not yet widely downloaded.</p></div></li>
+        <li><div><b>That's it</b>
+          <p class="soft">This page notices the helper and tells you when Ctrl+Tab is ready. You don't need to restart the browser.</p></div></li>
+      </ol>
+
+      <p id="state" class="state" role="status">Waiting for the helper…</p>
+      <p class="soft">Not on Windows, or don't want the helper? <kbd>Alt+Q</kbd> opens the same switcher without it.
+        <a href="#" id="skip">Skip this step</a></p>
+    </section>
+
+    <section id="ready" hidden>
+      <h1>Ctrl+Tab is ready</h1>
+      <p>Switch to a few tabs, then try it:</p>
+      <ul>
+        <li><kbd>Ctrl+Tab</kbd> jumps to the tab you used last. Press it again to flip back.</li>
+        <li>Hold <kbd>Ctrl</kbd> and keep pressing <kbd>Tab</kbd> to see every tab, then let go to switch.</li>
+        <li><kbd>Ctrl+Shift+Tab</kbd> goes further back through your history.</li>
+      </ul>
+      <p><button id="close" class="btn">Close this page</button></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -12,3 +12,9 @@
 
 # Store image generator dependencies
 node_modules/
+
+# Store upload zips (the first-upload zip contains the private key)
+/dist/
+
+# Packed extensions (build with tools/package.js; .crx files are not accepted by the stores)
+*.crx

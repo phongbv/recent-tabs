@@ -11,6 +11,27 @@ export const DEFAULTS = Object.freeze({
 
 export const NATIVE_HOST = 'com.recenttabs.switcher';
 
+// Download page for the Windows Ctrl+Tab helper (the GitHub Pages site in docs/),
+// e.g. 'https://<github-user>.github.io/<repo>/'. Shown on the options page when the
+// helper isn't installed; leave empty to show plain text instead of a link.
+export const HELPER_PAGE = '';
+
+/**
+ * Direct download link for the helper, derived from the GitHub Pages address above
+ * (https://<user>.github.io/<repo>/ -> that repo's latest release). Null until HELPER_PAGE is set.
+ */
+export function helperUrls(page = HELPER_PAGE) {
+  try {
+    const u = new URL(page);
+    if (!u.hostname.endsWith('.github.io')) return null;
+    const owner = u.hostname.split('.')[0];
+    const repo = u.pathname.split('/').filter(Boolean)[0] || u.hostname;
+    return { exe: `https://github.com/${owner}/${repo}/releases/latest/download/recent-tabs-host.exe`, page };
+  } catch {
+    return null;
+  }
+}
+
 export async function getSettings() {
   return { ...DEFAULTS, ...(await chrome.storage.sync.get(DEFAULTS)) };
 }

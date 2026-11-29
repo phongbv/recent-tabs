@@ -60,8 +60,14 @@ async function showNativeStatus() {
   } else if (st?.error === 'Disabled in options') {
     el.textContent = 'Ctrl+Tab is turned off. Chrome\'s normal Ctrl+Tab behavior applies.';
   } else {
-    el.textContent = '✖ Native helper not available' + (st?.error ? ` (${st.error})` : '') +
-      '. Run native-host\\install.cmd, then reopen this page.';
+    // Usually "Specified native messaging host not found": the helper isn't installed.
+    el.replaceChildren('✖ Ctrl+Tab needs the helper app for Windows. ');
+    const link = document.createElement('a');
+    link.href = 'setup.html';
+    link.target = '_blank';
+    link.textContent = 'Set up Ctrl+Tab';
+    el.append(link, ', then it works without restarting your browser.');
+    if (st?.error) el.title = st.error;
   }
 }
 
