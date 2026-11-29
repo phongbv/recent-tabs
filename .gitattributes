@@ -3,3 +3,5 @@
 *.cmd text eol=crlf
 *.png binary
 *.exe binary
+# Search Console verification files must stay byte-for-byte as Google generated them
+docs/google*.html -text
