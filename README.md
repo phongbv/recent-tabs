@@ -39,10 +39,24 @@ The helper only accepts connections from that ID.
 | Ctrl+Shift+Tab (tap repeatedly) | Walk back through history: after visiting a → c → d → e, presses go d → c → a. The order stays fixed until you switch tabs some other way |
 | Hold Ctrl, press Tab / Shift+Tab | The key you started with moves further back, the other key moves forward again; thumbnails appear after 150 ms (configurable) |
 | Release Ctrl | Switch to the selected tab |
+| Mouse | Hovering a tab moves the highlight to it, and a left-click switches to it. The highlight follows the pointer, so releasing Ctrl (or Alt, after Alt+Q) while the pointer is over a tab switches to that tab |
 | Esc (while holding Ctrl) | Cancel |
 | Alt+Q / Alt+W | Same switcher / jump to previous tab, without the native helper |
+| Toolbar icon | Opens the same switcher |
+| Inside the switcher | Type to search titles and addresses; arrow keys or Tab move the highlight; Enter switches; Delete or middle-click closes the highlighted tab; Esc clears the search, then closes the switcher |
 
-The switcher shows tabs newest to oldest, starting with the current tab.
+The switcher shows tabs newest to oldest, starting with the current tab. A mouse pointer resting under the
+popup when it opens is ignored; the highlight only follows the pointer once it moves.
+
+## Options
+
+Open the extension's options page (right-click the toolbar icon > Options):
+
+- **Ctrl+Tab on/off** and how long Ctrl must be held before the thumbnails appear (0, 150, 300 or 500 ms).
+- **Tabs to show:** every window, or only the current one.
+- **Switch on release:** switch when the Alt+Q modifier is released.
+- **Thumbnails:** on or off, and quality (320, 480 or 640 px wide). Previews are kept in session storage only.
+- The current Alt+Q / Alt+W shortcuts, with a link to change them, and whether the Ctrl+Tab helper is running.
 
 ## How Ctrl+Tab works
 
