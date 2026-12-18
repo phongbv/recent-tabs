@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Recent Tabs Switcher",
   "short_name": "Recent Tabs",
-  "version": "2026.11.29",
+  "version": "2026.12.18",
   "description": "Switch tabs in most-recently-used order with Ctrl+Tab, with thumbnail previews.",
   "minimum_chrome_version": "127",
   "permissions": [
