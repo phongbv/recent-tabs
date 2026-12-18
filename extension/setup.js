@@ -1,17 +1,7 @@
-import { helperUrls } from './shared.js';
-
 const $ = (id) => document.getElementById(id);
-const urls = helperUrls();
-
-if (urls) {
-  $('download').href = urls.exe;
-  $('download').hidden = false;
-} else {
-  $('nolink').hidden = false;
-}
 
 $('download').addEventListener('click', () => {
-  $('state').textContent = 'Waiting for the helper… open the file you just downloaded and click Yes.';
+  $('state').textContent = 'Waiting for the helper… follow the guide to download and run it, then click Yes.';
 });
 
 $('skip').addEventListener('click', (e) => {
