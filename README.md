@@ -73,10 +73,10 @@ Started any other way, the exe installs itself (`--quiet` skips the dialogs) or,
 ## First run
 
 When the extension is installed and the helper isn't, it opens `setup.html` by itself. The page has
-the download button, polls the helper every two seconds, and switches to "Ctrl+Tab is ready" as soon
-as the exe has been run, with no browser restart. Until the helper is installed, the toolbar icon
-shows an orange `!` and the options page links back to the setup page. The download button is hidden
-until `HELPER_PAGE` is set (below).
+the "Get the helper" button, which opens the install section of the GitHub Pages site
+(`HELPER_PAGE` + `#install`) in a new tab. The page polls the helper every two seconds and switches to
+"Ctrl+Tab is ready" as soon as the exe has been run, with no browser restart. Until the helper is
+installed, the toolbar icon shows an orange `!` and the options page links back to the setup page.
 
 ## Development
 
