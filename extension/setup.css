@@ -13,7 +13,12 @@ html { background: var(--paper); color: var(--ink); }
 body { margin: 0; font: 16px/1.55 'Segoe UI', system-ui, sans-serif; }
 
 main { max-width: 620px; margin: 0 auto; padding: 56px 28px 64px; }
-.logo { display: block; margin-bottom: 18px; }
+.top-row { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; }
+.logo { display: block; }
+.lang-switch {
+  font: 500 13px 'Segoe UI', sans-serif; color: var(--ink); background: #fff;
+  border: 1px solid var(--periwinkle); border-radius: 8px; padding: 6px 10px; cursor: pointer;
+}
 h1 { font: 600 34px/1.1 'Bahnschrift', 'DIN Alternate', 'Segoe UI', sans-serif; margin: 0 0 14px; letter-spacing: -0.01em; }
 p { margin: 0 0 14px; }
 .soft { color: var(--muted); font-size: 15px; }

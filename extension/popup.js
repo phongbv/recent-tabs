@@ -1,4 +1,7 @@
-import { getSettings, getSwitcherTabs, thumbKey, THUMB_PREFIX, faviconFor, parseShortcut } from './shared.js';
+import { getSettings, getSwitcherTabs, thumbKey, THUMB_PREFIX, faviconFor, parseShortcut, applyI18n, getMessage, localeReady } from './shared.js';
+
+await localeReady;
+applyI18n();
 
 const grid = document.getElementById('grid');
 const search = document.getElementById('search');
@@ -62,12 +65,13 @@ function setShot(card, src) {
 
 function buildCard(tab, idx) {
   const card = tpl.content.firstElementChild.cloneNode(true);
+  applyI18n(card);
   card.dataset.idx = idx;
   card.dataset.tabId = tab.id;
   const fav = faviconFor(tab, 32);
   card.querySelector('.fav').src = fav;
   card.querySelector('.bigfav').src = fav;
-  card.querySelector('.title').textContent = tab.title || tab.url || 'Untitled';
+  card.querySelector('.title').textContent = tab.title || tab.url || getMessage('popupUntitled');
   card.querySelector('.host').textContent = hostOf(tab.pendingUrl || tab.url);
   card.title = `${tab.title || ''}\n${tab.url || ''}`;
 
@@ -78,10 +82,10 @@ function buildCard(tab, idx) {
     b.textContent = text;
     badges.append(b);
   };
-  if (tab.active && tab.windowId === win.id) addBadge('current');
-  else if (multiWindow && tab.windowId !== win.id) addBadge('other window');
+  if (tab.active && tab.windowId === win.id) addBadge(getMessage('popupBadgeCurrent'));
+  else if (multiWindow && tab.windowId !== win.id) addBadge(getMessage('popupBadgeOtherWindow'));
   if (tab.audible) addBadge('🔊');
-  if (tab.pinned) addBadge('pinned');
+  if (tab.pinned) addBadge(getMessage('popupBadgePinned'));
 
   setShot(card, thumbs[thumbKey(tab.id)]);
   return card;
@@ -92,12 +96,13 @@ function render() {
   if (!view.length) {
     const p = document.createElement('div');
     p.className = 'empty';
-    p.textContent = search.value ? 'No matching tabs' : 'No tabs';
+    p.textContent = getMessage(search.value ? 'popupNoMatchingTabs' : 'popupNoTabs');
     grid.append(p);
   } else {
     grid.append(...view.map(buildCard));
   }
-  countEl.textContent = `${view.length} tab${view.length === 1 ? '' : 's'}`;
+  const word = getMessage(view.length === 1 ? 'popupTabSingular' : 'popupTabPlural');
+  countEl.textContent = `${view.length} ${word}`;
   updateSelection();
 }
 
@@ -118,16 +123,24 @@ function renderHint() {
   const k = (s) => `<kbd>${s}</kbd>`;
   const parts = [];
   if (ctrlTabMode) {
-    parts.push(`Hold ${k('Ctrl')}: ${k('Tab')} / ${k('Shift+Tab')} to move, release to switch`);
+    parts.push(getMessage('popupHintCtrlTabMode', [k('Ctrl'), k('Tab'), k('Shift+Tab')]));
   } else if (shortcut.text) {
     const mods = shortcut.holdMods.join('+');
-    parts.push(armed
-      ? `Hold ${k(mods)} and press ${k(shortcut.key)} to cycle${reverseWithShift ? ` (${k('Shift')} reverses)` : ''}, release to switch`
-      : `${k(shortcut.text)} opens this switcher`);
+    if (armed) {
+      parts.push(reverseWithShift
+        ? getMessage('popupHintCycleArmedReverse', [k(mods), k(shortcut.key), k('Shift')])
+        : getMessage('popupHintCycleArmed', [k(mods), k(shortcut.key)]));
+    } else {
+      parts.push(getMessage('popupHintOpens', [k(shortcut.text)]));
+    }
   } else {
-    parts.push('No shortcut set. Open the options page to assign one.');
+    parts.push(getMessage('popupHintNoShortcut'));
   }
-  parts.push(`${k('Enter')} switch`, `${k('Del')} close tab`, `${k('Esc')} cancel`);
+  parts.push(
+    getMessage('popupHintEnterSwitch', [k('Enter')]),
+    getMessage('popupHintDelClose', [k('Del')]),
+    getMessage('popupHintEscCancel', [k('Esc')]),
+  );
   hint.innerHTML = parts.join(' · ');
 }
 

@@ -1,4 +1,7 @@
-import { getSettings } from './shared.js';
+import { getSettings, applyI18n, getMessage, localeReady, refreshLocale } from './shared.js';
+
+await localeReady;
+applyI18n();
 
 const form = document.body;
 const status = document.getElementById('status');
@@ -22,6 +25,11 @@ form.addEventListener('change', async (e) => {
     : el.value;
   await chrome.storage.sync.set({ [el.name]: value });
   if (el.name === 'ctrlTab') setTimeout(showNativeStatus, 300);
+  if (el.name === 'language') {
+    await refreshLocale();
+    applyI18n();
+    await Promise.all([showShortcuts(), showNativeStatus()]);
+  }
   status.classList.add('show');
   clearTimeout(statusTimer);
   statusTimer = setTimeout(() => status.classList.remove('show'), 1200);
@@ -38,7 +46,7 @@ async function showShortcuts() {
       kbd.textContent = c.shortcut;
       key.append(kbd);
     } else {
-      key.textContent = 'Not set';
+      key.textContent = getMessage('optionsShortcutNotSet');
       key.className = 'muted';
     }
     const desc = document.createElement('td');
@@ -56,17 +64,17 @@ async function showNativeStatus() {
   const el = document.getElementById('native');
   const st = await chrome.runtime.sendMessage({ type: 'nativeStatus' });
   if (st?.connected) {
-    el.textContent = `✔ Native helper ${st.version} is running. Ctrl+Tab is active.`;
+    el.textContent = getMessage('optionsNativeConnected', [st.version]);
   } else if (st?.error === 'Disabled in options') {
-    el.textContent = 'Ctrl+Tab is turned off. Chrome\'s normal Ctrl+Tab behavior applies.';
+    el.textContent = getMessage('optionsCtrlTabDisabled');
   } else {
     // Usually "Specified native messaging host not found": the helper isn't installed.
-    el.replaceChildren('✖ Ctrl+Tab needs the helper app for Windows. ');
+    el.replaceChildren(getMessage('optionsNativeMissingPrefix'));
     const link = document.createElement('a');
     link.href = 'setup.html';
     link.target = '_blank';
-    link.textContent = 'Set up Ctrl+Tab';
-    el.append(link, ', then it works without restarting your browser.');
+    link.textContent = getMessage('optionsSetupLinkText');
+    el.append(link, getMessage('optionsNativeMissingSuffix'));
     if (st?.error) el.title = st.error;
   }
 }

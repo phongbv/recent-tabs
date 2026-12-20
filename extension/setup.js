@@ -1,7 +1,19 @@
+import { applyI18n, getMessage, getSettings, localeReady, refreshLocale } from './shared.js';
+
+await localeReady;
+applyI18n();
+
 const $ = (id) => document.getElementById(id);
 
+$('lang').value = (await getSettings()).language;
+$('lang').addEventListener('change', async (e) => {
+  await chrome.storage.sync.set({ language: e.target.value });
+  await refreshLocale();
+  applyI18n();
+});
+
 $('download').addEventListener('click', () => {
-  $('state').textContent = 'Waiting for the helper… follow the guide to download and run it, then click Yes.';
+  $('state').textContent = getMessage('setupStateAfterDownload');
 });
 
 $('skip').addEventListener('click', (e) => {
@@ -25,7 +37,7 @@ async function check() {
   clearInterval(timer);
   $('waiting').hidden = true;
   $('ready').hidden = false;
-  document.title = 'Ctrl+Tab is ready – Recent Tabs Switcher';
+  document.title = getMessage('setupReadyDocTitle');
 }
 
 timer = setInterval(check, 2000);

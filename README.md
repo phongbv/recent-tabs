@@ -6,6 +6,7 @@ Rust helper for Windows that makes Ctrl+Tab available to the extension.
 
 ```
 extension/              the browser extension
+  _locales/             UI text in English and Vietnamese (chrome.i18n)
   icons/src/            icon sources (icon.svg for 32px+, icon-small.svg for 16/24px)
 native-host/            Ctrl+Tab helper for Windows, written in Rust (no external crates)
   src/main.rs           native messaging host + keyboard hook
@@ -47,6 +48,23 @@ The helper only accepts connections from that ID.
 
 The switcher shows tabs newest to oldest, starting with the current tab. A mouse pointer resting under the
 popup when it opens is ignored; the highlight only follows the pointer once it moves.
+
+## Language
+
+The popup, options and setup pages are available in **English** and **Vietnamese** (`extension/_locales/`).
+The language is picked automatically and locally, in order: the browser's language preferences
+(`navigator.language`, which is often more accurate than Chrome's display-language setting), then the
+system time zone as a last resort, then English. Nothing is sent anywhere to make this decision.
+To add another language, copy `extension/_locales/en/messages.json` into a new
+`extension/_locales/<code>/` folder, translate the `message` values, and add it to the `MESSAGES` map
+and `pickLocale()` in `extension/shared.js`.
+
+Note: the extension's own name and shortcut descriptions, as shown in `chrome://extensions`, always
+follow Chrome's UI display language instead — that part is controlled by Chrome itself and can't be
+overridden from extension code.
+
+The Chrome Web Store *listing* (name, description, screenshots) is translated separately, in the
+Developer Dashboard's Store listing tab — see below.
 
 ## Options
 
@@ -114,6 +132,19 @@ The stores take a zip, not a `.crx`. Build it with Node:
   `key.pem`, so the store keeps the ID `mhcmmegbbdnhjlljkppijapjbeemdpal` that the native helper
   accepts. Upload it once, then delete it.
 - Every later upload: `node tools/package.js` (no key).
+
+### Store listing languages
+
+The listing text (name, summary, detailed description, screenshots) is translated per language in the
+Developer Dashboard, separately from the extension's own `_locales/` translations above:
+
+1. Open the item in the [Developer Dashboard](https://chrome.google.com/webstore/devconsole) > **Store listing**.
+2. Find the language list near the top of the form and add **Tiếng Việt (Vietnamese)**.
+3. Switch to that language and paste in translated text for each field (see `store-assets/listing-vi.md`
+   for ready-to-paste copy). Screenshots can stay the same image for every language unless you want
+   localized captions.
+4. Save and submit for review. The store shows each user the listing in their own browser language,
+   falling back to the default language (English) otherwise.
 
 Use `https://<github-user>.github.io/<repo>/privacy.html` as the listing's privacy policy.
 Zips are written to `dist/` (ignored by git).

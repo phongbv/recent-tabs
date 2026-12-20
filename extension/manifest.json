@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Recent Tabs Switcher",
-  "short_name": "Recent Tabs",
-  "version": "2026.12.18",
-  "description": "Switch tabs in most-recently-used order with Ctrl+Tab, with thumbnail previews.",
+  "default_locale": "en",
+  "name": "__MSG_appName__",
+  "short_name": "__MSG_appShortName__",
+  "version": "2026.12.19",
+  "description": "__MSG_appDescription__",
   "minimum_chrome_version": "127",
   "permissions": [
     "tabs",
@@ -20,7 +21,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Recent Tabs Switcher",
+    "default_title": "__MSG_appName__",
     "default_icon": {
       "16": "icons/icon16.png",
       "24": "icons/icon24.png",
@@ -36,13 +37,13 @@
       "suggested_key": {
         "default": "Alt+Q"
       },
-      "description": "Open the tab switcher (keep holding the modifier and press again to cycle)"
+      "description": "__MSG_commandOpenSwitcher__"
     },
     "switch-to-previous": {
       "suggested_key": {
         "default": "Alt+W"
       },
-      "description": "Jump straight to the previously used tab"
+      "description": "__MSG_commandSwitchPrevious__"
     }
   },
   "icons": {

@@ -1,4 +1,4 @@
-import { getSettings, sortByRecency, getSwitcherTabs, thumbKey, THUMB_PREFIX, NATIVE_HOST } from './shared.js';
+import { getSettings, sortByRecency, getSwitcherTabs, thumbKey, THUMB_PREFIX, NATIVE_HOST, getMessage, localeReady, refreshLocale } from './shared.js';
 
 // ---------------------------------------------------------------------------
 // Activity tracking (MRU order). Persisted in storage.session so it survives
@@ -282,14 +282,13 @@ let nativeState = { connected: false, error: null };
 
 // Orange "!" on the toolbar icon while Ctrl+Tab is enabled but the helper isn't running.
 async function updateBadge() {
+  await localeReady;
   const { ctrlTab } = await getSettings();
   const missing = ctrlTab && !nativeState.connected && !nativeState.connecting;
   chrome.action.setBadgeText({ text: missing ? '!' : '' });
   if (missing) chrome.action.setBadgeBackgroundColor({ color: '#F97316' });
   chrome.action.setTitle({
-    title: missing
-      ? "Recent Tabs Switcher: the Ctrl+Tab helper isn't installed. Open the extension's options to set it up."
-      : 'Recent Tabs Switcher',
+    title: getMessage(missing ? 'badgeTitleMissing' : 'appName'),
   });
 }
 
@@ -411,6 +410,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'sync') return;
   if (changes.showThumbnails?.newValue === false) clearAllThumbs();
   if (changes.ctrlTab) changes.ctrlTab.newValue === false ? disconnectNative() : connectNative();
+  if (changes.language) refreshLocale().then(updateBadge);
 });
 
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
